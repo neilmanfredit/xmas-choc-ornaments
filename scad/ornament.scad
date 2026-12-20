@@ -1,6 +1,6 @@
 // Chocolate-pocket Christmas ornaments, thermoformed from a printed mesh.
 //
-// Each ornament is two printed parts plus a mould for the press:
+// Each ornament is three printed parts (front, back, clip) plus a mould pair for the press:
 //   front - multicolour character printed FLAT and FACE DOWN. Its middle is a
 //           thin wavy mesh. Softened with hot air and pushed over the mould in
 //           the press, the mesh stretches into a dome that holds chocolates.
