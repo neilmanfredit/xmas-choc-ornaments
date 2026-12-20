@@ -5,7 +5,8 @@
 //           thin wavy mesh. Softened with hot air and pushed over the mould in
 //           the press, the mesh stretches into a dome that holds chocolates.
 //           Colour details are only the first 2 layers, so swaps are few.
-//   back  - single colour plate; presses onto 4 pins on the front
+//   back  - single colour plate with the same mesh, formed on the same plug
+//           and die so it domes outward too; presses onto 4 pins on the front
 //   clip  - hanging loop that slides over the top tabs of front and back,
 //           snaps into place and holds the body shut (remove it to refill)
 //   plug  - positive mould for this design (sits on the press base pegs)
@@ -22,7 +23,7 @@ part   = "preview";
 // ---- shared dimensions (mm) -------------------------------------------------
 t_front  = 2.4;   // front thickness (solid parts)
 inlay    = 0.4;   // colour detail depth in the face (2 layers at 0.2 mm)
-t_back   = 1.6;   // back plate thickness
+t_back   = t_front;   // back plate thickness: same as the front so one plug + die forms both
 depth    = 18;    // dome depth (fits small chocolate bars)
 draft    = 4;     // plug side draft in degrees, so the dome releases
 fillet   = 5;     // plug top edge radius
@@ -140,15 +141,33 @@ module silhouette(d) {
 // Raw colour detail shapes (before priority and clipping).
 module detail(d, c) {
     if (d == "father-christmas") {
+        // Face: tan skin with red cheeks and nose (holes showing the red body),
+        // white brows, moustache, sideburns and a curly beard, black eyes with
+        // white highlights (holes in the pupils) and a small black mouth.
         if (c == "white") {
-            hull() { translate([-11, 44]) circle(r = 8); translate([11, 44]) circle(r = 8); translate([0, 28]) circle(r = 9); }
-            rrect([0, 55], [46, 8], 3);
+            difference() {   // beard, with an opening for the mouth (red lips show through)
+                hull() { for (s = [-1, 1]) translate([s * 12, 33]) circle(r = 5); translate([0, 22]) circle(r = 10); }
+                translate([0, 38.4]) scale([4.6, 1.9]) circle(r = 1);
+            }
+            for (s = [-1, 1]) {
+                hull() { translate([s * 12.5, 34]) circle(r = 4); translate([s * 13.5, 53]) circle(r = 2.2); }   // sideburns
+                hull() { translate([s * 1.5, 44]) circle(r = 2.2); translate([s * 7, 43.2]) circle(r = 2.4); }  // moustache
+                hull() { translate([s * 7, 43.2]) circle(r = 2); translate([s * 11.5, 45.3]) circle(r = 1.2); } // curled tips
+                hull() { translate([s * 3, 54]) circle(r = 1.1); translate([s * 7.5, 54.6]) circle(r = 1.3); }   // eyebrows
+                translate([s * 5.2 + 0.6, 51.1]) circle(r = 0.7);                                              // eye highlights
+            }
+            rrect([0, 60], [46, 7], 3);   // hat brim
             translate([6, 90]) circle(r = 6.5);
         }
-        if (c == "tan") translate([0, 48]) circle(r = 14);
+        if (c == "tan") difference() {
+            translate([0, 47]) scale([13, 10]) circle(r = 1);
+            for (s = [-1, 1]) translate([s * 9.6, 47.4]) circle(r = 2.2);   // rosy cheeks
+            translate([0, 47.6]) circle(r = 2.4);                             // nose
+        }
         if (c == "black") {
+            translate([0, 38.2]) scale([2.8, 0.9]) circle(r = 1);            // mouth
             for (s = [-1, 1]) {
-                translate([s * 5.5, 50]) circle(r = 1.8);
+                difference() { translate([s * 5.2, 50.5]) circle(r = 1.9); translate([s * 5.2 + 0.6, 51.1]) circle(r = 0.7); }
                 rrect([s * 16, -52], [20, 9], 3);
                 translate([s * 43, 5]) circle(r = 7.5);
             }
@@ -251,12 +270,16 @@ module front_colour(d, c) {
         linear_extrude(mesh_t) lattice(d);
 }
 
+// Back: same window and mesh as the front. The mesh is printed on the bed
+// (the inner face); laid on the plug the other way up from the front (mesh
+// side down), it domes away from the front, so the pocket is both domes.
 module back(d) {
     difference() {
-        linear_extrude(t_back) union() { silhouette(d); tab(d); }
+        linear_extrude(t_back) difference() { union() { silhouette(d); tab(d); } window(d); }
         tab_hole(d);
-        for (p = pins(d)) translate([p[0], p[1], -1]) cylinder(d = pin_hole, h = 5, $fn = 24);
+        for (p = pins(d)) translate([p[0], p[1], -1]) cylinder(d = pin_hole, h = t_back + 2, $fn = 24);
     }
+    linear_extrude(mesh_t) lattice(d);
 }
 
 // Hanging clip: slides down over the stacked front and back tabs, snaps two
