@@ -2,8 +2,9 @@
 
 ## Before the first real one
 
-- **Test the fit of your chocolates.** The pocket is about 54 mm across and
-  18 mm deep (`depth` in `scad/ornament.scad`). Measure two or three of the
+- **Test the fit of your chocolates.** Each dome is about 54 mm across and
+  18 mm deep (`depth` in `scad/ornament.scad`), and the front and back domes
+  together make a pocket about 36 mm deep. Measure two or three of the
   chocolates you plan to use. If they don't fit, change `depth` (deeper
   needs more stretch, so go up in small steps) or the plug sizes in
   `plug_half()`, and rebuild.
@@ -22,6 +23,14 @@ heat-proof surface and a ventilated room.
   the plug. That's usually 20–40 seconds.
 - Too hot and the mesh sags through or holes tear. Too cold and strands snap
   when you press.
+
+## Which way up
+
+- **Front:** face up. Its mesh is flush with the coloured face, so the dome
+  bulges out of the front.
+- **Back:** mesh side down. Its mesh is flush with the side that was on the
+  print bed, so put that side on the plug and the dome bulges out of the back.
+- Both use the same plug and die.
 
 ## Pressing
 

@@ -4,7 +4,9 @@ Multicolour 3D-printed tree ornaments that hold a few small chocolates
 (Celebrations, Heroes and the like). Each character is printed flat with a
 hex mesh in its middle. Softened with hot air and pressed between a positive
 and a negative mould, the mesh stretches into a dome that becomes the pocket.
-A back plate closes it, and a snap-on hanging clip holds the two halves together.
+The back has the same mesh and is formed on the same mould, so it domes out
+the other way: the pocket is the space between the two domes. A snap-on hanging
+clip holds the two halves together.
 Take the clip off to refill.
 
 ![The five designs](docs/images/all-designs.png)
@@ -16,7 +18,7 @@ Designs: **Father Christmas, reindeer, snowman, gingerbread man, gonk**.
 | Part | Material | Notes |
 |---|---|---|
 | Front | PLA, 4 colours | Printed face down; colour details are only the first 2–3 layers |
-| Back | PLA, body colour | Presses onto 4 pins on the front |
+| Back | PLA, body colour | Same mesh as the front, formed on the same plug and die; presses onto 4 pins on the front |
 | Hanging clip | PLA, body colour | Slides over the top tabs, snaps into the tab hole, has the ribbon ring |
 | Plug (positive mould) | PETG | One per design, sits on the press pegs |
 | Die (negative mould) | PETG | One per design, drops into the press plate |
@@ -70,8 +72,11 @@ before sending.
    details as much as you can.
 5. **Press**: push the plate straight down by both handles until the die
    squeezes the front flat. Hold about 20 s while it cools.
-6. **Fill**: turn it over, put the chocolates in the dome.
-7. **Close**: press the back onto the 4 pins, slide the hanging clip down over
+6. **Fill**: turn it over and put the chocolates in the front's dome.
+7. **Form the back** the same way, but lay it **mesh side down**: the mesh is
+   flush with the side that was on the print bed, so put that side on the plug.
+   It then domes away from the front.
+8. **Close**: press the back onto the 4 pins, slide the hanging clip down over
    the two top tabs until it clicks, and tie a ribbon through the ring.
 
 See [docs/forming.md](docs/forming.md) for tips and troubleshooting.
@@ -80,8 +85,9 @@ See [docs/forming.md](docs/forming.md) for tips and troubleshooting.
 
 Everything is parametric OpenSCAD:
 
-- `scad/ornament.scad`: the designs, mesh, back, clip and moulds. Pocket
-  depth is `depth` (18 mm); measure your chocolates.
+- `scad/ornament.scad`: the designs, mesh, back, clip and moulds. Each dome
+  is `depth` (18 mm) deep, so with front and back the pocket is about 36 mm;
+  measure your chocolates.
 - `scad/press.scad`: the press.
 
 Rebuild:
