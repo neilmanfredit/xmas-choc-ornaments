@@ -299,6 +299,7 @@ module hinge_pin_hole(d) {
 
 // One half, base colour, in assembled x (the back is mirrored afterwards).
 module half_base(d, side) {
+    assert(len(hinge_segs(d)) > 0, str("no hinge defined for design ", d));
     difference() {
         union() {
             linear_extrude(t_front) difference() { union() { body(d); tab(d); } window(d); }

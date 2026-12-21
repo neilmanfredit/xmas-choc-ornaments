@@ -80,8 +80,10 @@ before sending.
 6. **Fill**: turn it over and put the chocolates in the front's dome.
 7. **Form the back** exactly the same way (face up, hinge end towards you).
 8. **Hinge**: put the halves face to face so the knuckles along the bottom
-   interleave, push a piece of 1.75 mm filament through them, and melt or glue
-   its ends so it can't slide out. Lengths: Father Christmas 50 mm, reindeer
+   interleave and push a piece of 1.75 mm filament through them. To stop it
+   sliding out, touch each end that sticks out with a warm soldering iron (or
+   briefly with a lighter flame) so it mushrooms slightly; keep the heat off
+   the knuckles. A dab of superglue on the outer knuckles works too. Lengths: Father Christmas 50 mm, reindeer
    44 mm, snowman 28 mm, gingerbread man 62 mm, gonk 54 mm.
 9. **Close**: swing the halves shut (the 4 short pins line them up), slide the hanging clip down over
    the two top tabs until it clicks, and tie a ribbon through the ring.
@@ -101,6 +103,7 @@ Rebuild:
 
 ```bash
 python3 tools/build.py            # STLs + previews into out/
+python3 tools/check_hinge.py      # halves never collide, closed or opened
 tools/bambu_project.sh            # sliced projects into print/ (needs Bambu Studio)
 ```
 
