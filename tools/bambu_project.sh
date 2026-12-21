@@ -89,7 +89,8 @@ for d in "${designs[@]}"; do
   }
   add "$src/front-base.stl" "$(base_colour "$d")" 0
   for c in "${SLOTS[@]}"; do [ -f "$src/front-$c.stl" ] && add "$src/front-$c.stl" "$c" 0; done
-  add "$src/back.stl" "$(base_colour "$d")" 115
+  add "$src/back-base.stl" "$(base_colour "$d")" 115
+  for c in "${SLOTS[@]}"; do [ -f "$src/back-$c.stl" ] && add "$src/back-$c.stl" "$c" 115; done
   add "$src/clip.stl" "$(base_colour "$d")" 200   # same colour as the body: no extra swaps
   rm -f "$W"/proj*.3mf "$W"/sliced.3mf "$W"/plate_1.gcode
   "$BS" --assemble --arrange 0 --load-settings "$W/m.json;$W/p.json" --load-filaments "$FILS" \

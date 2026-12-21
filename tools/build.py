@@ -55,28 +55,31 @@ def mesh_colour(design):
 
 
 def preview(design, d):
+    """Both faces, as seen from the front and from behind (each face is printed on the bed)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.collections import PolyCollection
-    fig, ax = plt.subplots(figsize=(4, 5), dpi=100)
-    layers = [("front-base", base_colour(design))] + [(f"front-{c}", c) for c in COLOURS]
-    for name, col in layers:
-        p = os.path.join(d, f"{name}.stl")
-        if not os.path.exists(p):
-            continue
-        polys = []
-        for t in read_stl(p):
-            # Face is printed on the bed (z = 0): view from below, so mirror x.
-            if max(v[2] for v in t) < 0.05:
-                polys.append([(-v[0], v[1]) for v in t])
-        ax.add_collection(PolyCollection(polys, facecolor=RGB[col], edgecolor=RGB[col], linewidth=0.3))
-    ax.autoscale()
-    ax.set_aspect("equal")
-    ax.set_facecolor("#2b3a4a")
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_title(design)
+    fig, axs = plt.subplots(1, 2, figsize=(7, 5), dpi=100)
+    for ax, side, label in ((axs[0], "front", "front"), (axs[1], "back", "back")):
+        layers = [(f"{side}-base", base_colour(design))] + [(f"{side}-{c}", c) for c in COLOURS]
+        for name, col in layers:
+            p = os.path.join(d, f"{name}.stl")
+            if not os.path.exists(p):
+                continue
+            polys = []
+            for t in read_stl(p):
+                # Face is printed on the bed (z = 0): view from below, so mirror x.
+                if max(v[2] for v in t) < 0.05:
+                    polys.append([(-v[0], v[1]) for v in t])
+            ax.add_collection(PolyCollection(polys, facecolor=RGB[col], edgecolor=RGB[col], linewidth=0.3))
+        ax.autoscale()
+        ax.set_aspect("equal")
+        ax.set_facecolor("#2b3a4a")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(label, fontsize=9)
+    fig.suptitle(design)
     fig.savefig(os.path.join(d, "preview.png"), bbox_inches="tight")
     plt.close(fig)
 
@@ -84,10 +87,11 @@ def preview(design, d):
 def build_design(design):
     d = os.path.join(ROOT, "out", design)
     os.makedirs(d, exist_ok=True)
-    jobs = ["front-base", "back", "clip", "plug", "die"] + [f"front-{c}" for c in COLOURS]
+    jobs = (["front-base", "back-base", "clip", "plug", "die"] + [f"front-{c}" for c in COLOURS]
+            + [f"back-{c}" for c in COLOURS])
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(lambda p: scad("ornament.scad", os.path.join(d, f"{p}.stl"), design=design, part=p), jobs))
-    for need in ("front-base", "back", "clip", "plug", "die"):
+    for need in ("front-base", "back-base", "clip", "plug", "die"):
         p = os.path.join(d, f"{need}.stl")
         if not os.path.exists(p) or not read_stl(p):
             raise RuntimeError(f"{design}: {need}.stl is missing or empty")

@@ -5,16 +5,19 @@
 //           thin wavy mesh. Softened with hot air and pushed over the mould in
 //           the press, the mesh stretches into a dome that holds chocolates.
 //           Colour details are only the first 2 layers, so swaps are few.
-//   back  - single colour plate with the same mesh, formed on the same plug
-//           and die so it domes outward too; presses onto 4 pins on the front
+//   back  - the same character mirrored, so the ornament has a face on both
+//           sides; formed exactly like the front
+//   hinge - knuckles along the flattened bottom edge of both halves; a piece
+//           of 1.75 mm filament is the hinge pin, so the bottom never opens
 //   clip  - hanging loop that slides over the top tabs of front and back,
-//           snaps into place and holds the body shut (remove it to refill)
+//           snaps into place and holds the top shut (remove it to refill)
 //   plug  - positive mould for this design (sits on the press base pegs)
 //   die   - matching negative mould (drops into the press plate)
 //
 // Render with:  openscad -D 'design="snowman"' -D 'part="front-white"' ornament.scad
 // part is one of: front-base, front-white, front-red, front-black, front-tan,
-//                 back, clip, plug, die, preview
+//                 back-base, back-white, back-red, back-black, back-tan,
+//                 clip, plug, die, preview
 // design is one of: father-christmas, reindeer, snowman, gingerbread-man, gonk
 
 design = "father-christmas";
@@ -23,7 +26,7 @@ part   = "preview";
 // ---- shared dimensions (mm) -------------------------------------------------
 t_front  = 2.4;   // front thickness (solid parts)
 inlay    = 0.4;   // colour detail depth in the face (2 layers at 0.2 mm)
-t_back   = t_front;   // back plate thickness: same as the front so one plug + die forms both
+t_back   = t_front;   // back half is a mirrored front: same thickness
 depth    = 18;    // dome depth (fits small chocolate bars)
 draft    = 4;     // plug side draft in degrees, so the dome releases
 fillet   = 5;     // plug top edge radius
@@ -32,8 +35,13 @@ mesh_w   = 0.9;   // hex mesh wall width (2 lines with a 0.4 nozzle)
 mesh_h   = 4.0;   // hex hole size across flats
 die_gap  = 0.3;   // extra clearance between the mesh and the negative die
 mesh_m   = 3.0;   // mesh extends this far beyond the plug footprint
-pin_d    = 3.0;   // pins on the back of the front
-pin_hole = 3.25;  // matching holes in the back plate (press fit)
+pin_d    = 3.0;   // locating pins on the inside of the front
+pin_hole = 3.5;   // matching blind holes in the back (loose: the hinge and clip hold it, pins only line it up)
+pin_len  = 1.5;   // pin length; the back's holes are t_front - 0.6 = 1.8 deep
+hinge_r  = t_front;   // knuckle radius: centred on the joint, so it just touches the print bed
+hinge_pin = 1.95;     // pin hole for a piece of 1.75 mm filament
+hinge_gap = 0.4;      // clearance between knuckles of the two halves
+hinge_kn = 4;         // target knuckle length
 tab_w    = 12;    // hanging-clip tab on the top of the front and back
 tab_up   = 8;     // tab sticks up this far above the top of the silhouette
 tab_hole = 2.4;   // hole through both tabs; the clip's bumps snap into it
@@ -75,6 +83,21 @@ function top_y(d) =
 function plug_half(d) =
     d == "gingerbread-man" ? [22, 25] :
     d == "gonk"            ? [27, 30] : [27, 27];
+
+// Hinge axis height (the character is cut flat here) and the stretches of
+// that flat bottom edge that carry knuckles.
+function hinge_y(d) =
+    d == "father-christmas" ? -55 :
+    d == "snowman"          ? -49 :
+    d == "reindeer"         ? -56 :
+    d == "gingerbread-man"  ? -67 :
+    d == "gonk"             ? -59 : -50;
+function hinge_segs(d) =
+    d == "father-christmas" ? [[-24, -8], [8, 24]] :
+    d == "snowman"          ? [[-13, 13]] :
+    d == "reindeer"         ? [[-21, -9], [9, 21]] :
+    d == "gingerbread-man"  ? [[-30, -16], [16, 30]] :
+    d == "gonk"             ? [[-26, -10], [10, 26]] : [];
 
 // Colour priority: earlier colours win where details overlap.
 function priority(d) =
@@ -137,6 +160,10 @@ module silhouette(d) {
         for (s = [-1, 1]) translate([s * 18, -54]) scale([13, 7]) circle(r = 1);
     }
 }
+
+// Silhouette cut flat at the hinge axis: nothing may sit below the axis, or
+// the halves couldn't swing open.
+module body(d) { intersection() { silhouette(d); translate([-200, hinge_y(d)]) square([400, 400]); } }
 
 // Raw colour detail shapes (before priority and clipping).
 module detail(d, c) {
@@ -242,7 +269,7 @@ module region(d, c) {
     p = priority(d);
     i = cidx(d, c);
     difference() {
-        intersection() { detail(d, c); silhouette(d); }
+        intersection() { detail(d, c); body(d); }
         window(d);
         if (i > 0) for (j = [0 : i - 1]) detail(d, p[j]);
     }
@@ -251,16 +278,47 @@ module region(d, c) {
 // All detail colours of the design except the base colour, merged.
 module all_details(d) { for (c = priority(d)) if (c != base_colour(d)) region(d, c); }
 
-module front_base(d) {
+// Knuckles of one half (side 0 = front, 1 = back) in assembled x, printed
+// coordinates (face on the bed, joint at z = t_front). Each flat stretch is
+// split into knuckles that alternate between the halves. grow = clearance.
+module knuckles(d, side, grow = 0) {
+    for (sg = hinge_segs(d)) {
+        len = sg[1] - sg[0];
+        n = max(3, round((len + hinge_gap) / (hinge_kn + hinge_gap)));
+        kl = (len - (n - 1) * hinge_gap) / n;
+        for (i = [0 : n - 1]) if (i % 2 == side)
+            translate([sg[0] + i * (kl + hinge_gap) - grow, hinge_y(d), t_front])
+                rotate([0, 90, 0]) cylinder(r = hinge_r + grow, h = kl + 2 * grow, $fn = 40);
+    }
+}
+module hinge_pin_hole(d) {
+    s = hinge_segs(d);
+    translate([s[0][0] - 1, hinge_y(d), t_front]) rotate([0, 90, 0])
+        cylinder(d = hinge_pin, h = s[len(s) - 1][1] - s[0][0] + 2, $fn = 24);
+}
+
+// One half, base colour, in assembled x (the back is mirrored afterwards).
+module half_base(d, side) {
     difference() {
-        linear_extrude(t_front) difference() { union() { silhouette(d); tab(d); } window(d); }
+        union() {
+            linear_extrude(t_front) difference() { union() { body(d); tab(d); } window(d); }
+            knuckles(d, side);
+        }
         tab_hole(d);
         translate([0, 0, -0.01]) linear_extrude(inlay + 0.01) all_details(d);
+        knuckles(d, 1 - side, hinge_gap);           // room for the other half's knuckles
+        hinge_pin_hole(d);
+        // blind holes from the inside: the back's face stays unbroken
+        if (side == 1) for (p = pins(d)) translate([p[0], p[1], 0.6]) cylinder(d = pin_hole, h = t_front, $fn = 24);
     }
     if (mesh_colour(d) == base_colour(d)) linear_extrude(mesh_t) lattice(d);
-    for (p = pins(d)) translate([p[0], p[1], t_front - 0.01])
-        cylinder(d = pin_d, h = t_back + 0.01, $fn = 24);
+    if (side == 0) for (p = pins(d)) translate([p[0], p[1], t_front - 0.01])
+        difference() {   // short locating pins with a chamfered tip, so they find the holes as the hinge closes
+            cylinder(d = pin_d, h = pin_len, $fn = 24);
+            translate([0, 0, pin_len - 0.8]) difference() { cylinder(d = pin_d + 1, h = 2); cylinder(d1 = pin_d, d2 = pin_d - 1.2, h = 0.8, $fn = 24); }
+        }
 }
+module front_base(d) { half_base(d, 0); }
 
 // Detail colour as a separate part (first 2 layers of the face).
 module front_colour(d, c) {
@@ -270,17 +328,7 @@ module front_colour(d, c) {
         linear_extrude(mesh_t) lattice(d);
 }
 
-// Back: same window and mesh as the front. The mesh is printed on the bed
-// (the inner face); laid on the plug the other way up from the front (mesh
-// side down), it domes away from the front, so the pocket is both domes.
-module back(d) {
-    difference() {
-        linear_extrude(t_back) difference() { union() { silhouette(d); tab(d); } window(d); }
-        tab_hole(d);
-        for (p = pins(d)) translate([p[0], p[1], -1]) cylinder(d = pin_hole, h = t_back + 2, $fn = 24);
-    }
-    linear_extrude(mesh_t) lattice(d);
-}
+module back_base(d) { mirror([1, 0, 0]) half_base(d, 1); }
 
 // Hanging clip: slides down over the stacked front and back tabs, snaps two
 // bumps into the tab hole and clamps the body shut. Ring on top for ribbon.
@@ -355,7 +403,7 @@ module die(d) {
 function colour_rgb(c) = c == "white" ? "white" : c == "red" ? "red" : c == "black" ? [0.15, 0.15, 0.15] : [0.85, 0.65, 0.45];
 
 if (part == "front-base") front_base(design);
-else if (part == "back") back(design);
+else if (part == "back-base") back_base(design);
 else if (part == "plug") plug(design);
 else if (part == "clip") translate([0, 0, (t_front + t_back + 0.15) / 2 + clip_wall]) rotate([-90, 0, 0]) clip();   // lying on its side
 else if (part == "die") rotate([180, 0, 0]) translate([0, 0, -die_h]) die(design);
@@ -363,4 +411,7 @@ else if (part == "preview") {
     color(colour_rgb(base_colour(design))) front_base(design);
     for (c = colours) color(colour_rgb(c)) front_colour(design, c);
 }
-else for (c = colours) if (part == str("front-", c)) front_colour(design, c);
+else for (c = colours) {
+    if (part == str("front-", c)) front_colour(design, c);
+    if (part == str("back-", c)) mirror([1, 0, 0]) front_colour(design, c);
+}

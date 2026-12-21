@@ -26,11 +26,11 @@ heat-proof surface and a ventilated room.
 
 ## Which way up
 
-- **Front:** face up. Its mesh is flush with the coloured face, so the dome
-  bulges out of the front.
-- **Back:** mesh side down. Its mesh is flush with the side that was on the
-  print bed, so put that side on the plug and the dome bulges out of the back.
-- Both use the same plug and die.
+- **Both halves:** face up, hinge end towards you. The mesh is flush with the
+  coloured face, so each dome bulges out of its own face. Both use the same
+  plug and die.
+- The hinge knuckles stick out below the frame; they must hang past the front
+  edge of the press base, or the frame won't lie flat.
 
 ## Pressing
 

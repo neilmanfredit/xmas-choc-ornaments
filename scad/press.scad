@@ -31,8 +31,13 @@ module rplate(w, l, t, r = 8) {
     linear_extrude(t) offset(r = r) square([w - 2 * r, l - 2 * r], center = true);
 }
 
+// The base stops short at the front (-y): the ornament lies with its hinge
+// end towards you, and the hinge knuckles stick out below the frame, so they
+// must hang past the edge rather than prop the frame up off the base.
+base_front = 34;   // base ends this far in front of the plug centre
 module base() {
-    rplate(base_w, base_l, base_t);
+    translate([0, (base_l / 2 - base_front) / 2 + 0.0, 0])
+        rplate(base_w, base_l / 2 + base_front, base_t);
     for (s = [-1, 1]) {
         translate([s * post_x, 0, base_t - 0.01]) cylinder(d = post_d, h = post_h);
         translate([s * post_x, 0, base_t - 0.01]) cylinder(d1 = post_d + 6, d2 = post_d, h = 3);
