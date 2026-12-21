@@ -4,9 +4,11 @@ Multicolour 3D-printed tree ornaments that hold a few small chocolates
 (Celebrations, Heroes and the like). Each character is printed flat with a
 hex mesh in its middle. Softened with hot air and pressed between a positive
 and a negative mould, the mesh stretches into a dome that becomes the pocket.
-The back has the same mesh and is formed on the same mould, so it domes out
-the other way: the pocket is the space between the two domes. A snap-on hanging
-clip holds the two halves together.
+The back is the same character mirrored, so the ornament has a face on both
+sides, and it is formed on the same mould: the pocket is the space between the
+two domes. The halves are hinged along the bottom (a short piece of filament is
+the hinge pin), so the bottom stays shut under the chocolates; a snap-on hanging
+clip holds the top shut.
 Take the clip off to refill.
 
 ![The five designs](docs/images/all-designs.png)
@@ -18,7 +20,8 @@ Designs: **Father Christmas, reindeer, snowman, gingerbread man, gonk**.
 | Part | Material | Notes |
 |---|---|---|
 | Front | PLA, 4 colours | Printed face down; colour details are only the first 2–3 layers |
-| Back | PLA, body colour | Same mesh as the front, formed on the same plug and die; presses onto 4 pins on the front |
+| Back | PLA, 4 colours | The character mirrored, so there's a face on both sides; formed like the front |
+| Hinge pin | 1.75 mm filament | A piece of any filament through the knuckles along the bottom; length in the table below |
 | Hanging clip | PLA, body colour | Slides over the top tabs, snaps into the tab hole, has the ribbon ring |
 | Plug (positive mould) | PETG | One per design, sits on the press pegs |
 | Die (negative mould) | PETG | One per design, drops into the press plate |
@@ -65,7 +68,9 @@ before sending.
 1. **Print** the press and moulds once (PETG), then the ornament (PLA).
 2. **Set up** the press: put the design's plug on the two pegs and its die in
    the plate's hole, with the key towards the back.
-3. **Lay** the printed front **face up** on the plug, mesh centred over it.
+3. **Lay** the printed front **face up** on the plug, mesh centred over it,
+   with the **hinge end towards you**: the press base stops short at the front
+   so the hinge knuckles hang past its edge and the frame lies flat.
 4. **Heat** the mesh with a heat gun on its lowest setting, 15–20 cm away,
    moving all the time, until it goes slightly glossy and soft (about 20–40 s).
    A hair dryer isn't hot enough for PLA. Keep the heat off the coloured face
@@ -73,10 +78,14 @@ before sending.
 5. **Press**: push the plate straight down by both handles until the die
    squeezes the front flat. Hold about 20 s while it cools.
 6. **Fill**: turn it over and put the chocolates in the front's dome.
-7. **Form the back** the same way, but lay it **mesh side down**: the mesh is
-   flush with the side that was on the print bed, so put that side on the plug.
-   It then domes away from the front.
-8. **Close**: press the back onto the 4 pins, slide the hanging clip down over
+7. **Form the back** exactly the same way (face up, hinge end towards you).
+8. **Hinge**: put the halves face to face so the knuckles along the bottom
+   interleave and push a piece of 1.75 mm filament through them. To stop it
+   sliding out, touch each end that sticks out with a warm soldering iron (or
+   briefly with a lighter flame) so it mushrooms slightly; keep the heat off
+   the knuckles. A dab of superglue on the outer knuckles works too. Lengths: Father Christmas 50 mm, reindeer
+   44 mm, snowman 28 mm, gingerbread man 62 mm, gonk 54 mm.
+9. **Close**: swing the halves shut (the 4 short pins line them up), slide the hanging clip down over
    the two top tabs until it clicks, and tie a ribbon through the ring.
 
 See [docs/forming.md](docs/forming.md) for tips and troubleshooting.
@@ -94,6 +103,7 @@ Rebuild:
 
 ```bash
 python3 tools/build.py            # STLs + previews into out/
+python3 tools/check_hinge.py      # halves never collide, closed or opened
 tools/bambu_project.sh            # sliced projects into print/ (needs Bambu Studio)
 ```
 
