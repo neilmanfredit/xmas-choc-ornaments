@@ -148,6 +148,10 @@ def small(png):
 def fix(path):
     with zipfile.ZipFile(path) as z:
         files = {n: z.read(n) for n in z.namelist()}
+    need = ["Metadata/project_settings.config", "Metadata/model_settings.config", "3D/3dmodel.model"]
+    missing = [n for n in need if n not in files]
+    if missing:
+        raise SystemExit(f"{path}: not a Bambu Studio project (missing {', '.join(missing)})")
     cfg = json.loads(files["Metadata/project_settings.config"])
     proc = flat("process", PROCESS)
     changed = sorted(k for k, v in proc.items()
@@ -184,5 +188,9 @@ def fix(path):
 
 
 if __name__ == "__main__":
+    try:
+        import matplotlib, PIL  # noqa: F401  (thumbnails)
+    except ImportError as e:
+        raise SystemExit(f"needs matplotlib and Pillow for the plate thumbnails: {e}")
     for p in sys.argv[1:]:
         print(f"{os.path.basename(p)}: process {PROCESS} with {len(fix(p))} changed settings")
