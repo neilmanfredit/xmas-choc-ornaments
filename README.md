@@ -38,9 +38,9 @@ Pre-sliced Bambu Studio projects for the **H2S, 0.4 mm nozzle**:
 | File | What | Time (estimate) |
 |---|---|---|
 | `ornaments.3mf` | All 5 ornaments, one plate each (front, back and clip) | about 1 h 10 per plate |
-| `tools.3mf` | Plate 1: all plugs and dies; plate 2: the press | 9 h 15 + 4 h 20 |
+| `tools.3mf` | Plate 1: all plugs and dies; plate 2: the press | 9 h 30 + 4 h 20 |
 | `father-christmas.3mf` … `gonk.3mf` | One ornament on its own | about 1 h 10 each |
-| `moulds.3mf`, `press.3mf` | The tools as separate projects | 9 h 15, 4 h 20 |
+| `moulds.3mf`, `press.3mf` | The tools as separate projects | 9 h 30, 4 h 20 |
 
 All of them use Bambu Lab's system presets with the changed settings saved in
 the project, so they upload to MakerWorld as they are. The listing text and

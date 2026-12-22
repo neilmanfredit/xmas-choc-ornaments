@@ -30,7 +30,7 @@ python3 - "$SYS" "$W" <<'PY'
 import json, glob, sys
 S, W = sys.argv[1], sys.argv[2]
 idx = {}
-for sub in ("machine", "process"):
+for sub in ("machine", "process", "filament"):
     for f in glob.glob(f"{S}/{sub}/**/*.json", recursive=True):
         try: d = json.load(open(f))
         except Exception: continue
@@ -49,8 +49,13 @@ json.dump(m, open(f"{W}/m.json", "w")); json.dump(p, open(f"{W}/p.json", "w"))
 # Moulds and press: PETG, stiffer and denser so they keep their shape when hot.
 p.update({"wall_loops": "3", "sparse_infill_density": "20%", "skin_infill_density": "20%",
           "skeleton_infill_density": "20%", "sparse_infill_pattern": "gyroid",
-          "top_shell_layers": "5", "name": "0.20mm Standard @BBL H2S"})
+          "top_shell_layers": "5", "name": "0.20mm Standard @BBL H2S",
+          "curr_bed_type": "Textured PEI Plate"})   # PETG: MakerWorld refuses it on the Cool Plate
 json.dump(p, open(f"{W}/p-petg.json", "w"))
+# PETG filament flattened too: loaded as-is the CLI drops everything it inherits
+# (it came out as type PLA with a 45 C bed, which MakerWorld refuses).
+f = flat("filament", "Bambu PETG HF @BBL H2S"); f["from"] = "system"
+json.dump(f, open(f"{W}/f-petg.json", "w"))
 PY
 
 # Refuse a project with parts off the bed or on a different number of plates than planned.
@@ -76,7 +81,7 @@ petg_plate() {  # name stl...
   local name=$1; shift
   rm -f "$W"/sliced.3mf "$W"/plate_1.gcode
   "$BS" --arrange 1 --slice 0 --load-settings "$W/m.json;$W/p-petg.json" \
-    --load-filaments "$SYS/filament/Bambu PETG HF @BBL H2S.json" --outputdir "$W" --export-3mf sliced.3mf "$@" >"$W/log3" 2>&1 \
+    --load-filaments "$W/f-petg.json" --outputdir "$W" --export-3mf sliced.3mf "$@" >"$W/log3" 2>&1 \
     || { grep -E 'error|Slicer_Info' "$W/log3" | tail -5 >&2; exit 1; }
   check_on_bed "$W/sliced.3mf" "$name"
   publish "$W/sliced.3mf" "$name"
@@ -141,7 +146,7 @@ with zipfile.ZipFile(f, "w", zipfile.ZIP_DEFLATED) as z:
 PY
     else
       "$BS" --load-assemble-list "$W/al/list.json" --load-settings "$W/m.json;$W/p-petg.json" \
-        --load-filaments "$SYS/filament/Bambu PETG HF @BBL H2S.json" --outputdir "$W" --export-3mf proj-fixed.3mf >"$W/log1" 2>&1 \
+        --load-filaments "$W/f-petg.json" --outputdir "$W" --export-3mf proj-fixed.3mf >"$W/log1" 2>&1 \
         || { tail -5 "$W/log1" >&2; exit 1; }; n=2
     fi
     "$BS" --slice 0 --outputdir "$W" --export-3mf sliced.3mf "$W/proj-fixed.3mf" >"$W/log2" 2>&1 \
