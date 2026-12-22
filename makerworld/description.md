@@ -86,7 +86,7 @@ and clip. Bambu PLA Basic, 0.2 mm layers, 2 walls, 15% infill, no supports.
 About 1 h 10 and 6–7 colour changes per plate. Print only the plates you
 want.
 
-**Forming tools.** Plate 1: all five plugs and dies (about 9 h 15).
+**Forming tools.** Plate 1: all five plugs and dies (about 9 h 30).
 Plate 2: press base and plate (about 4 h 20). Bambu PETG HF, 3 walls, 20%
 gyroid infill. Print once.
 
