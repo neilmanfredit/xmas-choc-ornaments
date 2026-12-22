@@ -11,6 +11,10 @@ the hinge pin), so the bottom stays shut under the chocolates; a snap-on hanging
 clip holds the top shut.
 Take the clip off to refill.
 
+<img src="makerworld/images/01-cover-father-christmas.jpg" width="320" alt="Printed Father Christmas ornament with its formed mesh pocket"> <img src="makerworld/images/03-side-pocket.jpg" width="320" alt="Side view showing the front and back domes">
+
+*The first prototype; the current version adds the bottom hinge and the face on the back.*
+
 ![The five designs](docs/images/all-designs.png)
 
 Designs: **Father Christmas, reindeer, snowman, gingerbread man, gonk**.
@@ -33,9 +37,14 @@ Pre-sliced Bambu Studio projects for the **H2S, 0.4 mm nozzle**:
 
 | File | What | Time (estimate) |
 |---|---|---|
-| `father-christmas.3mf` … `gonk.3mf` | Front, back and clip for one ornament | about 1 h each |
-| `moulds.3mf` | All 5 plugs and 5 dies on one plate | about 9 h 15 min |
-| `press.3mf` | Press base and plate | about 4 h 40 min |
+| `ornaments.3mf` | All 5 ornaments, one plate each (front, back and clip) | about 1 h 10 per plate |
+| `tools.3mf` | Plate 1: all plugs and dies; plate 2: the press | 9 h 15 + 4 h 20 |
+| `father-christmas.3mf` … `gonk.3mf` | One ornament on its own | about 1 h 10 each |
+| `moulds.3mf`, `press.3mf` | The tools as separate projects | 9 h 15, 4 h 20 |
+
+All of them use Bambu Lab's system presets with the changed settings saved in
+the project, so they upload to MakerWorld as they are. The listing text and
+images are in [makerworld/](makerworld/description.md).
 
 **AMS slots, the same for every design (max 4 colours per print):**
 
