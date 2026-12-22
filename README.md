@@ -122,3 +122,13 @@ would print in filament 1.
 
 Needs OpenSCAD 2021.01 or newer, Python 3 with matplotlib, and Bambu Studio
 (its CLI runs headless) for the `print/` projects.
+
+## Licence
+
+© Neil Manfred. Licensed under
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+(see [LICENSE](LICENSE)).
+
+- You may print these for yourself or as gifts, and remix the design.
+- You may **not** sell the files, the prints, or anything made from them.
+- Remixes must credit the original and use the same licence.

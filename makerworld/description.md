@@ -20,6 +20,11 @@ thumbnail.
 Two profiles rather than one because the ornaments are PLA and the tools are
 PETG. MakerWorld's "multiple print profiles" notice is only a recommendation.
 
+## License
+
+Choose **CC BY-NC-SA 4.0** in the upload form (the same as the GitHub repo):
+personal use and remixes with credit, no selling of files or prints.
+
 ## Name
 
 Chocolate Pocket Christmas Ornaments: Thermoformed Mesh, 5 Characters
@@ -124,3 +129,6 @@ Everything is parametric OpenSCAD (`scad/ornament.scad`): pocket depth, mesh
 size, hinge and the characters themselves. Source, build scripts and the full
 forming guide:
 https://github.com/neilmanfredit/xmas-choc-ornaments
+
+Licensed CC BY-NC-SA 4.0: print and remix for personal use, credit the
+original, no selling of files or prints.
