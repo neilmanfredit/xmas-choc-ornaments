@@ -1,5 +1,8 @@
 # MakerWorld listing
 
+Published 2026-12-22: https://makerworld.com/en/models/3883520
+(listed as "Chocolate Pocket Christmas Ornaments (5 Designs)", category Household › Festivities).
+
 Everything needed to publish these ornaments on MakerWorld, laid out in the
 order of the upload form. Copy each block into its field.
 
@@ -10,7 +13,7 @@ order of the upload form. Copy each block into its field.
 | Model files (print profiles) | `print/ornaments.3mf` | Ornaments: all 5 characters (PLA, 4 colours) |
 | Model files (print profiles) | `print/tools.3mf` | Forming tools: moulds + press (PETG) |
 | Raw model files (optional) | `scad/ornament.scad`, `scad/press.scad` | |
-| Images | `makerworld/images/` in numbered order, `01` as the cover | |
+| Images | `makerworld/images/`: `00` is the 4:3 web cover, `01` the 3:4 app cover, then the rest in order | |
 
 The 3MF files use Bambu Lab's own presets (H2S 0.4 nozzle, 0.20mm Standard
 @BBL H2S, Bambu PLA Basic / Bambu PETG HF) with the few changed settings saved
