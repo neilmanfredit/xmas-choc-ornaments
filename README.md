@@ -11,6 +11,8 @@ the hinge pin), so the bottom stays shut under the chocolates; a snap-on hanging
 clip holds the top shut.
 Take the clip off to refill.
 
+**On MakerWorld:** https://makerworld.com/en/models/3883520
+
 <img src="makerworld/images/01-cover-father-christmas.jpg" width="320" alt="Printed Father Christmas ornament with its formed mesh pocket"> <img src="makerworld/images/03-side-pocket.jpg" width="320" alt="Side view showing the front and back domes">
 
 *The first prototype; the current version adds the bottom hinge and the face on the back.*
